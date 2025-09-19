@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+movie:
+  api:
+    tmdb:
+      base-url: https://api.themoviedb.org/3
+      api-key: ${TMDB_API_KEY:your-api-key-here}
+
+logging:
+  level:
+    com.example.moviemcp: DEBUG
+    io.github.modelcontextprotocol: DEBUG
