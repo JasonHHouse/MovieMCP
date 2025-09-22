@@ -27,8 +27,15 @@ cd MovieMCP
 ```
 
 2. Set your TMDB API key as an environment variable:
+
+**macOS/Linux:**
 ```bash
-export TMDB_API_KEY=your_api_key_here
+export TMDB_API_KEY="your_real_key_here"
+```
+
+**Windows:**
+```powershell
+$env:TMDB_API_KEY = "your_real_key_here"
 ```
 
 Or update the `application.yml` file with your API key.

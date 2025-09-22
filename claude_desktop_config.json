@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "movie-server": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "/Users/jason/Code/MovieMCP/target/movie-mcp-server-1.0.0.jar",
+        "--mcp"
+      ]
+    }
+  }
+}
