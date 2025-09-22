@@ -42,7 +42,7 @@ The server will start on port 8080.
 
 ## MCP Integration
 
-This server implements the Model Context Protocol and can be used with MCP-compatible clients.
+This server implements the Model Context Protocol and can be used with MCP-compatible clients like Claude Desktop.
 
 ### Available Tools
 
@@ -59,34 +59,53 @@ Get detailed information about a specific movie.
 **Parameters:**
 - `movieId` (integer, required): Movie ID from TMDB
 
-### Usage with MCP Client
+### Using with Claude Desktop
 
-The server exposes an MCP-compatible JSON-RPC endpoint at `/mcp/rpc`.
-
-Example request to list available tools:
-```json
-{
-  "jsonrpc": "2.0",
-  "id": "1",
-  "method": "tools/list",
-  "params": {}
-}
+1. **Build the JAR file:**
+```bash
+mvn clean package -DskipTests
 ```
 
-Example request to search for movies:
+2. **Configure Claude Desktop** by adding this to your `claude_desktop_config.json` file:
+
+**macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+**Windows:** `%APPDATA%/Claude/claude_desktop_config.json`
+
 ```json
 {
-  "jsonrpc": "2.0",
-  "id": "2",
-  "method": "tools/call",
-  "params": {
-    "name": "search_movies",
-    "arguments": {
-      "query": "The Matrix",
-      "page": 1
+  "mcpServers": {
+    "movie-server": {
+      "command": "java",
+      "args": [
+        "-jar", 
+        "/path/to/your/MovieMCP/target/movie-mcp-server-1.0.0.jar",
+        "--mcp"
+      ],
+      "env": {
+        "TMDB_API_KEY": "your-tmdb-api-key-here"
+      }
     }
   }
 }
+```
+
+3. **Restart Claude Desktop** completely (quit and reopen)
+
+4. **Test the connection** - You should see movie tools available in Claude
+
+### Direct MCP Testing
+
+You can test the MCP server directly using command line:
+
+```bash
+# Test initialization
+echo '{"jsonrpc":"2.0","id":"1","method":"initialize","params":{}}' | java -jar target/movie-mcp-server-1.0.0.jar --mcp
+
+# Test listing tools
+echo '{"jsonrpc":"2.0","id":"2","method":"tools/list","params":{}}' | java -jar target/movie-mcp-server-1.0.0.jar --mcp
+
+# Test movie search
+echo '{"jsonrpc":"2.0","id":"3","method":"tools/call","params":{"name":"search_movies","arguments":{"query":"The Matrix"}}}' | java -jar target/movie-mcp-server-1.0.0.jar --mcp
 ```
 
 ## API Endpoints

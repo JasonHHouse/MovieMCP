@@ -15,7 +15,8 @@ public class McpServerHandler {
     @Autowired
     private MovieService movieService;
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = new ObjectMapper()
+            .findAndRegisterModules();
 
     public ObjectNode listTools() {
         ObjectNode response = objectMapper.createObjectNode();
